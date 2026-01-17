@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUBG Config</title>
+    <style>
+        :root {
+            --primary: #6a5cff;
+            --bg: #05070a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Şimşek Efekti */
+        .lightning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes flash {
+            0% { opacity: 0; }
+            10% { opacity: 0.15; }
+            15% { opacity: 0; }
+            20% { opacity: 0.1; }
+            25% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(20, 25, 35, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 0 50px rgba(106, 92, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 10;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 26px;
+            letter-spacing: 3px;
+            font-weight: 900;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .block {
+            margin-bottom: 15px;
+        }
+
+        .header {
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--primary);
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 15px rgba(106, 92, 255, 0.5);
+        }
+
+        .content {
+            display: none;
+            margin-top: 10px;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            font-size: 14px;
+            line-height: 1.7;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 12px;
+            background: #fff;
+            color: #000;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .telegram-btn {
+            background: #24a1de !important;
+            color: #fff !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="lightning" id="lightning"></div>
+
+<div class="container">
+    <h1>PUBG CONFIG</h1>
+
+    <div class="block">
+        <div class="header" onclick="toggle('aim')">AIM</div>
+        <div class="content" id="aim" onclick="go()">
+            ➥ Yalnızca Düşman Anteni<br>
+            ➥ Drone Görünümü %150 Artış<br>
+            ➥ Kolay Gerçek Kafa Vuruşu<br>
+            ➥ Otomatik Anında HS<br>
+            ➥ Vücut Kilidi HS %90<br>
+            ➥ Yüksek Hasar Artışı<br>
+            ➥ En İyi Yakın Dövüş<br>
+            ➥ Scope Bug & Glitch Yok<br>
+            ➥ Kafa Vuruş Oranı %100<br>
+            ➥ Mermi Dağılması Yok<br>
+            ➥ Lag Fix %100<br>
+            ➥ 60 / 90 / 120 FPS<br>
+            ➥ Güvenli – Ban Yok %100 ✓
+        </div>
+    </div>
+
+    <div class="block">
+        <div class="header" onclick="toggle('esp')">ESP</div>
+        <div class="content" id="esp" onclick="go()">
+            ➥ Oyuncu ESP<br>
+            ➥ Araç ESP<br>
+            ➥ Loot ESP
+        </div>
+    </div>
+
+    <button class="btn" onclick="go()">Hassasiyet Ayarı</button>
+    <button class="btn telegram-btn" onclick="go()">Telegram</button>
+</div>
+
+<script>
+    const link = "https://t.me/d2honpugbhack";
+
+    function go(){
+        window.location.href = link;
+    }
+
+    function toggle(id){
+        const el = document.getElementById(id);
+        el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+
+    // Şimşek Çaktırma Fonksiyonu
+    function strike() {
+        const lightning = document.getElementById('lightning');
+        const randomTime = Math.random() * 5000 + 2000; // 2-7 saniye arası
+        
+        setTimeout(() => {
+            lightning.style.animation = "flash 0.5s ease-out";
+            setTimeout(() => {
+                lightning.style.animation = "";
+            }, 500);
+            strike();
+        }, randomTime);
+    }
+
+    strike();
+</script>
+
+</body>
+</html>
